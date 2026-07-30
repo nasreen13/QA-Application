@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # Internal Platform Database
+  db:
+    image: postgres:15-alpine
+    container_name: qa_platform_db
+    restart: always
+    environment:
+      POSTGRES_DB: qa_platform
+      POSTGRES_USER: qa_admin
+      POSTGRES_PASSWORD: SecretPassword123!
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa_admin -d qa_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Test Source - MySQL (For verification in future phases, ready in Compose)
+  test-source-mysql:
+    image: mysql:8.0
+    container_name: qa_test_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: RootPassword123!
+      MYSQL_DATABASE: test_source_db
+      MYSQL_USER: test_user
+      MYSQL_PASSWORD: TestPassword123!
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "test_user", "-pTestPassword123!"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Test Target - PostgreSQL (For verification in future phases, ready in Compose)
+  test-target-postgres:
+    image: postgres:15-alpine
+    container_name: qa_test_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: test_target_db
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: TestPassword123!
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_user -d test_target_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  mysql_data:
+  postgres_test_data:

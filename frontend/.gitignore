@@ -1,0 +1,49 @@
+# ------------------------
+# Python
+# ------------------------
+backend/.venv/
+backend/__pycache__/
+backend/.pytest_cache/
+backend/**/*.pyc
+backend/**/*.pyo
+
+# ------------------------
+# Node
+# ------------------------
+frontend/node_modules/
+frontend/dist/
+
+# ------------------------
+# Environment
+# ------------------------
+.env
+*.env
+
+# ------------------------
+# IDE
+# ------------------------
+.vscode/
+.idea/
+
+# ------------------------
+# Operating System
+# ------------------------
+Thumbs.db
+.DS_Store
+
+# ------------------------
+# Logs
+# ------------------------
+*.log
+
+# ------------------------
+# Python Cache
+# ------------------------
+.pytest_cache/
+.mypy_cache/
+
+# ------------------------
+# Coverage
+# ------------------------
+.coverage
+htmlcov/
